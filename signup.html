@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registeration page</title>
+  <link rel="stylesheet" href="styles/signup.css">
+</head>
+<body>
+  <div class="signup-container">
+    <img src="images/logo.png" alt="MSSN FUD Logo" class="logo">
+    <h1>MSSN FUD CHAPTER</h1>
+    <h2>Sign Up</h2>
+    <form>
+      <label for="fullname">Full Name</label>
+      <div>
+        <input type="text" id="fullname" name="fullname" required>
+      </div>
+
+      <label for="regno">Registration Number</label>
+      <div>
+        <input type="text" id="regno" name="regno" required>
+      </div>
+
+      <label for="email">Email Address</label>
+      <div class="email-container">
+        <input type="email" id="email" name="email" required>
+      </div>
+
+      <label for="username">Username</label>
+      <div>
+        <input type="text" id="username" name="username" required>
+      </div>
+
+      <label for="password">Password</label>
+      <div>
+        <input type="password" id="password" name="password" required>
+      </div>
+
+      <div id="signup-button-container">
+        <button type="submit">Sign Up</button>
+      </div>
+    </form>
+    <a href="login.html" class="login-link">Already have an account? Login</a>
+  </div>
+
+    <script type="module">
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/12.1.0/firebase-app.js";
+      import { getAuth, createUserWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/12.1.0/firebase-auth.js";
+
+      const firebaseConfig = {
+        apiKey: "AIzaSyC2IDM9VK4ADuGIyA6PXLX7373v3oOp5IU",
+        authDomain: "fud-896d6.firebaseapp.com",
+        projectId: "fud-896d6",
+        storageBucket: "fud-896d6.firebasestorage.app",
+        messagingSenderId: "979561687296",
+        appId: "1:979561687296:web:817938697f812121e5abe5",
+        measurementId: "G-W6LE5ZGRPQ"
+      };
+
+      const app = initializeApp(firebaseConfig);
+      const auth = getAuth();
+
+      document.querySelector("form").addEventListener("submit", function(event) {
+        event.preventDefault();
+        const email = document.getElementById("email").value;
+        const password = document.getElementById("password").value;
+
+        createUserWithEmailAndPassword(auth, email, password)
+          .then((userCredential) => {
+            // Registration successful
+            alert("Registration successful! Please login.");
+            window.location.href = "login.html";
+          })
+          .catch((error) => {
+            alert(error.message);
+          });
+      });
+    </script>
+</body>
+</html>

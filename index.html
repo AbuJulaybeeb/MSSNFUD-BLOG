@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MSSN FUD CHAPTER</title>
+  <link rel="stylesheet" href="styles/index.css">
+</head>
+<body>
+  <header>
+    <h1 class="name">MSSN FUD CHAPTER</h1>
+     <div class="hamburger" id="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+     </div>
+    <nav>
+      <ul id="nav-list">
+        <li><a href="AboutUs.html">About Us</a></li>
+        <li><a href="#events">Events</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="signup.html" class="btn">Sign Up</a></li>
+        <li><a href="login.html" class="btn">Login</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section id="about">
+      <div class="img-center">
+        <img style="width: 180px;" src="images/logo.png" alt="MSSN Logo" class="logo">
+        <img src="images/Fud.jpg" alt="FUD Logo" class="logo">
+      </div>
+      <h1 style="font-size: 50px;">
+        Welcome to MSSN FUD CHAPTER</h1>
+      <h2>About Us</h2>
+      <p>Welcome to the MSSN FUD Chapter! We are dedicated to fostering a community of students who are committed to academic excellence and personal growth.</p>
+    </section>
+
+    <section id="events">
+      <h2>Events</h2>
+      <p>Check out our upcoming events and join us in making a difference!</p>
+    </section>
+
+    <section id="contact">
+      <h2>Contact Us</h2>
+      <p>If you have any questions or would like to get involved, please reach out to us!</p>
+    </section>
+    </main>
+
+  <footer>
+    <p>&copy; 2023 MSSN FUD Chapter. All rights reserved.</p>
+  </footer>
+
+  <script>
+      // Hamburger toggle script
+      const hamburger = document.getElementById('hamburger');
+      const navList = document.getElementById('nav-list');
+      
+      hamburger.addEventListener('click', () => {
+      navList.classList.toggle('active');
+      });
+  </script>
+  <script src="your-frontend-file.js"></script>
+</body>
+</html>

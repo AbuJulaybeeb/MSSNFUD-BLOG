@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Authentication page</title>
+  <link rel="stylesheet" href="styles/login.css">
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+</head>
+<body>
+    <div class="login-container">
+      <img src="images/logo.png" alt="MSSN FUD Logo" class="logo">
+      <h1>MSSN FUD CHAPTER</h1>
+      <h2>Login</h2>
+      <div id="message-container"></div>
+      <form id="login-form">
+        <label for="username">Username or Email</label>
+        <input type="text" id="email" name="username" required>
+
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" required>
+
+        <button type="submit" class="login-btn">Login</button>
+      </form>
+      <a href="signup.html" class="signup-link">Don't have an account? Sign Up</a>
+      <div class="forgot-password-link center-green">
+        <a href="forgot-password.html">Forgot Password?</a>
+      </div>
+    </div>
+
+  <script type="module">
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/12.1.0/firebase-app.js";
+      import { getAuth, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/12.1.0/firebase-auth.js";
+
+      const firebaseConfig = {
+        apiKey: "AIzaSyC2IDM9VK4ADuGIyA6PXLX7373v3oOp5IU",
+        authDomain: "fud-896d6.firebaseapp.com",
+        projectId: "fud-896d6",
+        storageBucket: "fud-896d6.firebasestorage.app",
+        messagingSenderId: "979561687296",
+        appId: "1:979561687296:web:817938697f812121e5abe5",
+        measurementId: "G-W6LE5ZGRPQ"
+      };
+
+      const app = initializeApp(firebaseConfig);
+      const auth = getAuth();
+
+      document.getElementById("login-form").addEventListener("submit", function(event) {
+        event.preventDefault();
+        const email = document.getElementById("email").value;  
+        const password = document.getElementById("password").value;
+
+        signInWithEmailAndPassword(auth, email, password)
+        .then((userCredential) => {
+        const user = userCredential.user;
+        if (user.email === "adminfudmssn@gmail.com") {
+          window.location.href = "admin.html"; // Redirect to admin dashboard
+        } else {
+          window.location.href = "User.html"; // Redirect to user dashboard
+        }
+      })
+        .catch((error) => {
+        document.getElementById("message-container").innerText = error.message;
+      });
+    });
+  </script>
+</body>
+</html>
